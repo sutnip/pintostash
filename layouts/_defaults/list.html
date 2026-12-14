@@ -1,0 +1,38 @@
+{{ define "main" }}
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{- if eq .Kind "term" }}
+      {{- with .OutputFormats.Get "rss" }}
+      <a class="tag-rss-link" href="{{ .RelPermalink }}">{{ T "rss_tag_feed" }}</a>
+      {{- end }}
+    {{- end }}
+    {{- with .Content }}
+    <div class="page-intro">{{ . }}</div>
+    {{- end }}
+  </header>
+
+  {{- if .Pages }}
+  <ul class="post-list">
+    {{- range .Pages }}
+    <li class="post-item">
+      <div class="post-item-row">
+        <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        <a class="post-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </div>
+      {{- with .Params.summary }}
+      <p class="post-summary">{{ . }}</p>
+      {{- end }}
+      {{- with .Params.tags }}
+      <div class="tag-row">
+        {{- range . }}
+        <a class="tag-pill" href="{{ (printf "tags/%s/" (. | urlize)) | relLangURL }}">#{{ . }}</a>
+        {{- end }}
+      </div>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="muted">{{ T "no_posts" }}</p>
+  {{- end }}
+{{ end }}

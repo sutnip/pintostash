@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="{{ with .Page }}{{ .Lang }}{{ else }}it{{ end }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>{{ site.Title }}</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{- if and .Page .Page.IsHome }}
+  <script>
+    (function () {
+      var routes = {
+        {{- range .Page.AllTranslations }}
+        "{{ .Lang }}": "{{ .RelPermalink }}",
+        {{- end }}
+      };
+      var fallback = "{{ .Page.Lang }}";
+      var target = null;
+      try {
+        var saved = localStorage.getItem("pintostash_lang");
+        if (saved && routes[saved]) {
+          target = routes[saved];
+        }
+      } catch (e) {}
+      if (!target) {
+        var langs = (navigator.languages && navigator.languages.length)
+          ? navigator.languages
+          : [navigator.language || ""];
+        for (var i = 0; i < langs.length; i++) {
+          var code = String(langs[i]).toLowerCase().slice(0, 2);
+          if (routes[code]) {
+            target = routes[code];
+            break;
+          }
+        }
+      }
+      window.location.replace(target || routes[fallback] || "{{ .RelPermalink }}");
+    })();
+  </script>
+  <noscript>
+    <meta http-equiv="refresh" content="0; url={{ .Permalink }}">
+  </noscript>
+  {{- else }}
+  <meta http-equiv="refresh" content="0; url={{ .Permalink }}">
+  {{- end }}
+</head>
+<body>
+  <p>Redirecting to <a href="{{ .Permalink }}">{{ .Permalink }}</a></p>
+</body>
+</html>

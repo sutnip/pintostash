@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode }}" data-theme="light" data-font="mono" data-width="narrow" data-panel="open">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Params.summary }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
+  <meta name="author" content="{{ site.Params.author }}">
+
+  {{- /* Anti-flash: applica le preferenze salvate prima del rendering CSS */ -}}
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem("pintostash_theme") || "light";
+        var font = localStorage.getItem("pintostash_font") || "mono";
+        var width = localStorage.getItem("pintostash_width") || "narrow";
+        var panel = localStorage.getItem("pintostash_panel") || "open";
+        root.setAttribute("data-theme", theme);
+        root.setAttribute("data-font", font);
+        root.setAttribute("data-width", width);
+        root.setAttribute("data-panel", panel);
+      } catch (e) {}
+    })();
+  </script>
+
+  {{- /* Font Monospace ad alta leggibilita via Bunny Fonts (EU, zero tracking) */ -}}
+  <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=ibm-plex-mono:400,400i,600&display=swap">
+
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+
+  {{- /* Autodiscovery RSS globale e di sezione/tag */ -}}
+  {{- with site.Home.OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }} ({{ site.Language.LanguageName }})" href="{{ .Permalink }}">
+  {{- end }}
+  {{- if not .IsHome }}
+    {{- with .OutputFormats.Get "rss" }}
+    <link rel="alternate" type="application/rss+xml" title="{{ $.Title }} | {{ site.Title }}" href="{{ .Permalink }}">
+    {{- end }}
+  {{- end }}
+
+  {{- /* Metadati SEO multilingua hreflang */ -}}
+  {{- if .IsTranslated }}
+    {{- range .AllTranslations }}
+    <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
+    {{- end }}
+  {{- end }}
+</head>
+<body>
+  <div class="site-shell">
+    <div class="site-main-column">
+      {{ partial "header.html" . }}
+      <main id="content" class="content">
+        {{ block "main" . }}{{ end }}
+      </main>
+      {{ partial "footer.html" . }}
+    </div>
+    {{ partial "appearance-panel.html" . }}
+  </div>
+  <script src="{{ "js/appearance.js" | relURL }}" defer></script>
+</body>
+</html>

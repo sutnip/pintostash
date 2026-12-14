@@ -1,0 +1,81 @@
+[recent_posts]
+other = "Ultimi articoli"
+
+[all_posts]
+other = "Tutti gli articoli"
+
+[no_posts]
+other = "Nessun articolo pubblicato finora."
+
+[reading_time]
+one = "1 min di lettura"
+other = "{{ .Count }} min di lettura"
+
+[updated]
+other = "Aggiornato"
+
+[also_in]
+other = "Disponibile anche in"
+
+[prev_post]
+other = "Precedente"
+
+[next_post]
+other = "Successivo"
+
+[project_updates]
+other = "Aggiornamenti correlati dal blog"
+
+[archive_tags]
+other = "Tag attivi"
+
+[archive_timeline]
+other = "Cronologia"
+
+[rss_feed]
+other = "Feed RSS"
+
+[rss_tag_feed]
+other = "RSS per questo tag"
+
+[appearance_title]
+other = "Aspetto"
+
+[appearance_toggle]
+other = "Nascondi o mostra pannello aspetto"
+
+[theme_label]
+other = "Tema"
+
+[theme_light]
+other = "Chiaro"
+
+[theme_dark]
+other = "Scuro"
+
+[theme_system]
+other = "Sistema"
+
+[font_label]
+other = "Carattere"
+
+[font_mono]
+other = "Monospace"
+
+[font_sans]
+other = "Sans-serif"
+
+[font_serif]
+other = "Serif"
+
+[width_label]
+other = "Larghezza"
+
+[width_narrow]
+other = "Stretta"
+
+[width_wide]
+other = "Larga"
+
+[footer_note]
+other = "Contenuti in Markdown puro. Zero cookie di tracciamento."

@@ -1,0 +1,81 @@
+[recent_posts]
+other = "Latest posts"
+
+[all_posts]
+other = "All posts"
+
+[no_posts]
+other = "No posts published yet."
+
+[reading_time]
+one = "1 min read"
+other = "{{ .Count }} min read"
+
+[updated]
+other = "Updated"
+
+[also_in]
+other = "Also available in"
+
+[prev_post]
+other = "Previous"
+
+[next_post]
+other = "Next"
+
+[project_updates]
+other = "Related blog updates"
+
+[archive_tags]
+other = "Active tags"
+
+[archive_timeline]
+other = "Timeline"
+
+[rss_feed]
+other = "RSS Feed"
+
+[rss_tag_feed]
+other = "RSS for this tag"
+
+[appearance_title]
+other = "Appearance"
+
+[appearance_toggle]
+other = "Toggle appearance panel"
+
+[theme_label]
+other = "Theme"
+
+[theme_light]
+other = "Light"
+
+[theme_dark]
+other = "Dark"
+
+[theme_system]
+other = "System"
+
+[font_label]
+other = "Font"
+
+[font_mono]
+other = "Monospace"
+
+[font_sans]
+other = "Sans-serif"
+
+[font_serif]
+other = "Serif"
+
+[width_label]
+other = "Width"
+
+[width_narrow]
+other = "Standard"
+
+[width_wide]
+other = "Wide"
+
+[footer_note]
+other = "Plain Markdown content. Zero tracking cookies."

@@ -1,0 +1,56 @@
+{{ define "main" }}
+  <article class="article">
+    <header class="page-header">
+      <h1>{{ .Title }}</h1>
+      {{- if not .Date.IsZero }}
+      <div class="article-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        {{- if and .Lastmod (ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02")) }}
+        <span>&middot; {{ T "updated" }} {{ .Lastmod.Format "2006-01-02" }}</span>
+        {{- end }}
+        {{- if eq .Section "blog" }}
+        <span>&middot; {{ T "reading_time" .ReadingTime }}</span>
+        {{- end }}
+      </div>
+      {{- end }}
+
+      {{- if .IsTranslated }}
+      <div class="translation-note">
+        {{ T "also_in" }}:
+        {{- range .Translations }}
+        <a href="{{ .RelPermalink }}" data-set-lang="{{ .Lang }}">{{ .Language.LanguageName }}</a>
+        {{- end }}
+      </div>
+      {{- end }}
+
+      {{- with .Params.tags }}
+      <div class="tag-row">
+        {{- range . }}
+        <a class="tag-pill" href="{{ (printf "tags/%s/" (. | urlize)) | relLangURL }}">#{{ . }}</a>
+        {{- end }}
+      </div>
+      {{- end }}
+    </header>
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+
+    {{- if eq .Section "blog" }}
+    <nav class="post-pager" aria-label="Post navigation">
+      <div>
+        {{- with .PrevInSection }}
+        <span class="pager-label">&larr; {{ T "prev_post" }}</span>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{- end }}
+      </div>
+      <div class="pager-next">
+        {{- with .NextInSection }}
+        <span class="pager-label">{{ T "next_post" }} &rarr;</span>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{- end }}
+      </div>
+    </nav>
+    {{- end }}
+  </article>
+{{ end }}

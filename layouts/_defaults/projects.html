@@ -1,0 +1,33 @@
+{{ define "main" }}
+  <article class="article">
+    <header class="page-header">
+      <h1>{{ .Title }}</h1>
+    </header>
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+
+    {{- $projectPosts := slice -}}
+    {{- range where site.RegularPages "Section" "blog" -}}
+      {{- $tags := .Params.tags | default slice -}}
+      {{- if or .Params.project (in $tags "progetti") (in $tags "projects") -}}
+        {{- $projectPosts = $projectPosts | append . -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- if $projectPosts }}
+    <section class="project-updates">
+      <h2>{{ T "project_updates" }}</h2>
+      <ul class="archive-list">
+        {{- range $projectPosts }}
+        <li>
+          <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  </article>
+{{ end }}

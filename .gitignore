@@ -1,0 +1,7 @@
+public/
+resources/
+.hugo_build.lock
+.obsidian/
+.trash/
+.DS_Store
+Thumbs.db
