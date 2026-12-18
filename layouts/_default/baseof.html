@@ -19,7 +19,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}?v={{ now.Unix }}">
 
   {{- with site.Home.OutputFormats.Get "rss" }}
   <link rel="alternate" type="application/rss+xml" title="{{ site.Title }} ({{ site.Language.LanguageName }})" href="{{ .Permalink }}">
@@ -56,7 +56,7 @@
 
   <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
 
-  <script src="{{ "js/appearance.js" | relURL }}" defer></script>
-  <script src="{{ "js/search.js" | relURL }}" defer></script>
+  <script src="{{ "js/appearance.js" | relURL }}?v={{ now.Unix }}" defer></script>
+  <script src="{{ "js/search.js" | relURL }}?v={{ now.Unix }}" defer></script>
 </body>
 </html>
