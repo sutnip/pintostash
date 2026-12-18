@@ -1,19 +1,17 @@
 <!DOCTYPE html>
-<html lang="{{ with .Page }}{{ .Lang }}{{ else }}it{{ end }}">
+<html lang="{{ site.Language.Lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <title>{{ site.Title }}</title>
   <link rel="canonical" href="{{ .Permalink }}">
-  {{- if and .Page .Page.IsHome }}
+  {{- if or (not .Page) .Page.IsHome }}
   <script>
     (function () {
-      var routes = {
-        {{- range .Page.AllTranslations }}
-        "{{ .Lang }}": "{{ .RelPermalink }}",
-        {{- end }}
-      };
-      var fallback = "{{ .Page.Lang }}";
+      var routes = {};
+      {{- range site.Sites }}
+      routes["{{ .Language.Lang }}"] = "{{ .Home.RelPermalink }}";
+      {{- end }}
       var target = null;
       try {
         var saved = localStorage.getItem("pintostash_lang");
@@ -21,7 +19,7 @@
           target = routes[saved];
         }
       } catch (e) {}
-      window.location.replace(target || routes[fallback] || "{{ .RelPermalink }}");
+      window.location.replace(target || "{{ .Permalink }}");
     })();
   </script>
   <noscript>

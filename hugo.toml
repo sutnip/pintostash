@@ -1,6 +1,6 @@
 baseURL = 'https://sutnip.github.io/pintostash/'
 title = 'PinToStash'
-defaultContentLanguage = 'it'
+defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = true
 enableRobotsTXT = true
 
