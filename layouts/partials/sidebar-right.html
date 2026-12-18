@@ -1,0 +1,50 @@
+<aside id="sidebar-right" class="sidebar sidebar-right" aria-label="{{ T "appearance_title" }}">
+  <div class="right-utility-bar">
+    {{ partial "lang-switcher.html" . }}
+    {{ partial "copy-rss.html" (dict "context" . "compact" false) }}
+  </div>
+
+  <div class="sidebar-box appearance-box">
+    <div class="box-title">{{ T "appearance_title" }}</div>
+
+    <fieldset class="appearance-group">
+      <legend>{{ T "text_label" }}</legend>
+      <label class="radio-row"><input type="radio" name="pts-text" value="small"><span>{{ T "text_small" }}</span></label>
+      <label class="radio-row"><input type="radio" name="pts-text" value="standard"><span>{{ T "text_standard" }}</span></label>
+      <label class="radio-row"><input type="radio" name="pts-text" value="large"><span>{{ T "text_large" }}</span></label>
+    </fieldset>
+
+    <fieldset class="appearance-group">
+      <legend>{{ T "width_label" }}</legend>
+      <label class="radio-row"><input type="radio" name="pts-width" value="standard"><span>{{ T "width_standard" }}</span></label>
+      <label class="radio-row"><input type="radio" name="pts-width" value="wide"><span>{{ T "width_wide" }}</span></label>
+    </fieldset>
+
+    <fieldset class="appearance-group">
+      <legend>{{ T "color_label" }}</legend>
+      <label class="radio-row"><input type="radio" name="pts-theme" value="system"><span>{{ T "color_auto" }}</span></label>
+      <label class="radio-row"><input type="radio" name="pts-theme" value="light"><span>{{ T "color_light" }}</span></label>
+      <label class="radio-row"><input type="radio" name="pts-theme" value="dark"><span>{{ T "color_dark" }}</span></label>
+    </fieldset>
+  </div>
+
+  {{- if and (eq .Section "blog") .IsPage (gt (len .TableOfContents) 32) }}
+  <div class="sidebar-box toc-box">
+    <div class="box-title">{{ T "toc_title" }}</div>
+    {{ .TableOfContents }}
+  </div>
+  {{- end }}
+
+  <div class="sidebar-box contact-box">
+    <div class="box-title">{{ T "contact_title" }}</div>
+    <ul class="contact-list">
+      <li><a href="{{ site.Params.github }}" rel="me noopener">GitHub (@sutnip)</a></li>
+      {{- with site.Params.email }}
+      <li><a href="mailto:{{ . }}">{{ . }}</a></li>
+      {{- end }}
+      {{- with site.Home.OutputFormats.Get "rss" }}
+      <li><a href="{{ .RelPermalink }}">{{ T "rss_feed" }} (XML)</a></li>
+      {{- end }}
+    </ul>
+  </div>
+</aside>

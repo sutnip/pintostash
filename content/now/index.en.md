@@ -1,11 +1,11 @@
 ---
 title: "Now"
-date: 2026-12-14
-lastmod: 2026-12-14
+date: 2026-12-18
+lastmod: 2026-12-18
 ---
 
-A snapshot of what I am currently focused on (inspired by [nownownow.com](https://nownownow.com/about)).
+A snapshot of what I am focused on right now (inspired by [nownownow.com](https://nownownow.com/about)).
 
-- **Building:** Setting up PinToStash and refining my local-first archival tools.
-- **Learning:** Working through university coursework and studying French.
-- **Offline:** Shooting 35mm analog film and designing low-distraction paper systems.
+- **Building:** Prototyping PinToStash and refining local-first archival tools.
+- **Learning:** University coursework and French comprehension.
+- **Offline:** Shooting 35mm film and finalizing 2027 paper habit-tracking templates.

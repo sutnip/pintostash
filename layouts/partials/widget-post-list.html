@@ -1,0 +1,55 @@
+{{- $ctx := .context -}}
+{{- $mode := .mode -}}
+{{- $layout := .layout -}}
+{{- $allBlog := where site.RegularPages "Section" "blog" -}}
+{{- $pages := slice -}}
+{{- $heading := "" -}}
+
+{{- if eq $mode "pinned" -}}
+  {{- $pages = where $allBlog "Params.pinned" true -}}
+  {{- $heading = T "most_important" -}}
+{{- else -}}
+  {{- $pages = first 5 $allBlog -}}
+  {{- $heading = T "recent_posts" -}}
+{{- end -}}
+
+{{- if $pages }}
+  {{- if eq $layout "full" }}
+  <section class="home-section">
+    <div class="section-head">
+      <h2>{{ $heading }}</h2>
+      {{- if eq $mode "recent" }}
+      <a class="section-link" href="{{ "blog/" | relLangURL }}">{{ T "all_posts" }} &rarr;</a>
+      {{- end }}
+    </div>
+    <ul class="post-list{{ if eq $mode "pinned" }} pinned-grid{{ end }}">
+      {{- range $pages }}
+      <li class="post-card">
+        <div class="post-card-meta">
+          <time class="mono-meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          {{- with .Params.tags }}
+          <span class="mono-meta">&middot; {{ range first 2 . }}#{{ . }} {{ end }}</span>
+          {{- end }}
+        </div>
+        <a class="post-card-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{- with .Params.summary }}
+        <p class="post-card-summary">{{ . }}</p>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- else }}
+  <div class="sidebar-box">
+    <div class="box-title">{{ $heading }}</div>
+    <ul class="compact-post-list">
+      {{- range $pages }}
+      {{- $isCurrent := eq .RelPermalink $ctx.RelPermalink -}}
+      <li>
+        <a href="{{ .RelPermalink }}" class="{{ if $isCurrent }}is-current{{ end }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ .Title }}</a>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+{{- end }}

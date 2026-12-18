@@ -1,0 +1,21 @@
+{{- $compact := .compact -}}
+{{- with site.Home.OutputFormats.Get "rss" }}
+<button
+  type="button"
+  class="copy-rss-btn{{ if $compact }} is-compact{{ end }}"
+  data-rss-url="{{ .Permalink }}"
+  data-label-default="{{ T "copy_rss" }}"
+  data-label-copied="{{ T "rss_copied" }}"
+  title="{{ T "copy_rss" }}">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+    <path d="M4 11a9 9 0 0 1 9 9"></path>
+    <path d="M4 4a16 16 0 0 1 16 16"></path>
+    <circle cx="5" cy="19" r="1.5" fill="currentColor"></circle>
+  </svg>
+  {{- if not $compact }}
+  <span class="copy-rss-label">{{ T "copy_rss" }}</span>
+  {{- else }}
+  <span class="sr-only copy-rss-label">{{ T "copy_rss" }}</span>
+  {{- end }}
+</button>
+{{- end }}

@@ -3,4 +3,4 @@ title: "Archivio"
 layout: "archive"
 ---
 
-Indice completo per argomento e ordine cronologico.
+Indice completo per tag e ordine cronologico.

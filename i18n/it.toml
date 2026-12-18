@@ -1,11 +1,23 @@
+[most_important]
+other = "Most important"
+
 [recent_posts]
-other = "Ultimi articoli"
+other = "Recent posts"
 
 [all_posts]
 other = "Tutti gli articoli"
 
 [no_posts]
-other = "Nessun articolo pubblicato finora."
+other = "Nessun articolo pubblicato."
+
+[search_label]
+other = "Cerca"
+
+[search_placeholder]
+other = "Cerca articoli o tag..."
+
+[search_no_results]
+other = "Nessun risultato trovato."
 
 [reading_time]
 one = "1 min di lettura"
@@ -13,9 +25,6 @@ other = "{{ .Count }} min di lettura"
 
 [updated]
 other = "Aggiornato"
-
-[also_in]
-other = "Disponibile anche in"
 
 [prev_post]
 other = "Precedente"
@@ -38,44 +47,68 @@ other = "Feed RSS"
 [rss_tag_feed]
 other = "RSS per questo tag"
 
+[copy_rss]
+other = "Copia RSS"
+
+[rss_copied]
+other = "RSS copiato"
+
 [appearance_title]
 other = "Aspetto"
 
-[appearance_toggle]
-other = "Nascondi o mostra pannello aspetto"
+[text_label]
+other = "Testo"
 
-[theme_label]
-other = "Tema"
+[text_small]
+other = "Piccolo"
 
-[theme_light]
-other = "Chiaro"
+[text_standard]
+other = "Standard"
 
-[theme_dark]
-other = "Scuro"
-
-[theme_system]
-other = "Sistema"
-
-[font_label]
-other = "Carattere"
-
-[font_mono]
-other = "Monospace"
-
-[font_sans]
-other = "Sans-serif"
-
-[font_serif]
-other = "Serif"
+[text_large]
+other = "Grande"
 
 [width_label]
 other = "Larghezza"
 
-[width_narrow]
-other = "Stretta"
+[width_standard]
+other = "Standard"
 
 [width_wide]
 other = "Larga"
 
+[color_label]
+other = "Colore"
+
+[color_auto]
+other = "Automatico"
+
+[color_light]
+other = "Chiaro"
+
+[color_dark]
+other = "Scuro"
+
+[toc_title]
+other = "Indice"
+
+[contact_title]
+other = "Contatti"
+
+[comments_title]
+other = "Commenti"
+
+[comments_hint]
+other = "Commenti moderati tramite Cusdis. Nessun account richiesto, basta un nickname."
+
+[comments_setup]
+other = "Widget Cusdis pronto: inserisci il tuo appId in hugo.toml sotto [params.cusdis] per attivare i commenti."
+
 [footer_note]
-other = "Contenuti in Markdown puro. Zero cookie di tracciamento."
+other = "Markdown puro, zero cookie di tracciamento, zero CDN esterni."
+
+[menu_open]
+other = "Apri menu"
+
+[panel_open]
+other = "Apri pannello aspetto"

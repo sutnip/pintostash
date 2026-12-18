@@ -1,23 +1,34 @@
 ---
 title: "Perche PinToStash: filtrare invece di accumulare"
-date: 2026-12-14
-lastmod: 2026-12-14
+date: 2026-12-18
+lastmod: 2026-12-18
 draft: false
-summary: "Il senso di un archivio personale statico in un web saturo di flussi effimeri e infodemia."
+pinned: true
+summary: "Il manifesto di PinToStash, la tipografia a livelli e il test dei colori semantici adattivi."
 tags:
   - meta
   - note
   - sistemi
 ---
 
-Internet rende semplicissimo consumare centinaia di frammenti al giorno e difficilissimo trattenerne davvero qualcuno. Da qui nasce il concetto di **Pin to Stash**: applicare un filtro intenzionale prima di conservare qualcosa.
+Consumare centinaia di link al giorno e facile; trattenerne qualcuno in modo utile e raro. Da questo nasce **Pin to Stash**: usare liste di triage e archivi statici per separare il segnale dal rumore.
 
-> Un archivio ha valore solo se puoi rileggerlo tra cinque anni senza dipendere da una piattaforma privata o da un algoritmo di raccomandazione.
+> Parentesi tecnica in stile "filtro bianco e nero": questo blocco usa il font monospace proprio per staccarsi visivamente dal flusso principale del discorso, esattamente come un inciso laterale in un saggio o in un video.
 
-### Cosa trovera spazio qui
+## Regole di scrittura e colori semantici
 
-1. **Software e backup locali:** spiegazioni, scelte architetturali e aggiornamenti degli strumenti pubblicati su GitHub.
-2. **Sistemi organizzativi:** metodi concreti (tracker cartacei, flussi di triage, convenzioni per file) spiegati passo passo.
-3. **Note e scrittura libera:** riflessioni su tecnologia, media analogici e tutto cio che merita un testo ragionato.
+Per restare leggibile sia in tema chiaro che scuro senza rompere la portabilita del Markdown, questo sito usa solo tag semantici standard:
 
-Puoi seguire gli aggiornamenti tramite il feed RSS nella barra in alto e personalizzare font, tema e larghezza dal pannello `Aspetto` sulla destra.
+- Un inciso secondario puo stare in grigio <small>(come questa nota attenuata che non ruba attenzione al periodo principale)</small>.
+- Un vincolo critico usa il rosso adattivo: <span class="alert">mai salvare shortcode proprietari dentro i file Markdown</span>.
+- Un concetto chiave si mette in risalto con <mark>l'evidenziatore nativo HTML5</mark> oppure con il <span class="accent">colore d'accento del tema</span>.
+
+## Come navigare l'archivio
+
+### Colonna sinistra e destra
+
+Dalla Home trovi **Most important** e **Recent posts** al centro; appena entri in un articolo come questo, entrambe le liste si spostano automaticamente a sinistra per permetterti di saltare altrove mentre leggi.
+
+### Indice automatico e feed RSS
+
+Sulla destra compaiono l'indice di questo articolo (visibile solo quando ci sono sottotitoli), il pannello **Aspetto** e il pulsante **Copia RSS** per incollare il feed direttamente nel tuo reader.

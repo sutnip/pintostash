@@ -1,9 +1,10 @@
 ---
-title: "Architettura di un sistema di pubblicazione a bassa inerzia"
-date: 2026-12-13
-lastmod: 2026-12-14
+title: "Architettura di un archivio web portabile"
+date: 2026-12-16
+lastmod: 2026-12-18
 draft: false
-summary: "Esempio dimostrativo con diagramma locale nel Page Bundle, tabella comparativa e blocco di codice."
+pinned: true
+summary: "Separazione tra contenuti CommonMark, CSS puro e generatore statico per garantire durata nel tempo."
 tags:
   - progetti
   - sistemi
@@ -12,29 +13,27 @@ tags:
 project: "pintostash"
 ---
 
-Questo articolo di prova verifica il rendering di immagini locali nei Page Bundle, tabelle Markdown, sintassi del codice e collegamento automatico alla pagina `Progetti`.
+Questo articolo verifica immagini locali nei Page Bundles, tabelle, blocchi di codice e collegamento automatico nella pagina **Progetti**.
 
-![Schema del flusso da Obsidian a sito statico Hugo](schema-flusso.svg)
+![Schema del flusso locale da Obsidian a HTML statico](schema-flusso.svg)
 
-### Confronto dei componenti
+## Separazione dei livelli
 
-| Livello | Strumento | Portabilita nel lungo periodo |
+| Livello | Formato | Portabilita futura |
 | :--- | :--- | :--- |
-| Sorgenti | Markdown puro + YAML | Massima (testo semplice) |
-| Generatore | Hugo (eseguibile fissato) | Sostituibile senza migrare i testi |
-| Distribuzione | GitHub Pages / HTML statico | Spostabile su qualsiasi host |
+| Contenuti | Markdown puro + YAML | Totale (indipendente dal motore) |
+| Stile | CSS vanilla con variabili | Totale (zero framework) |
+| Build | Hugo (versione fissata) | Sostituibile in poche ore |
 
-### Esempio di frontmatter minimale
+## Frontmatter standard
 
 ```yaml
 ---
-title: "Titolo articolo"
-date: 2026-12-14
+title: "Nuovo sistema"
+date: 2026-12-18
 draft: false
+pinned: false
 tags:
   - sistemi
   - guide
 ---
-```
-
-Rimuovendo la spunta da draft nelle Properties di Obsidian e sincronizzando con Git, la pipeline genera le versioni HTML e aggiorna automaticamente entrambi i feed RSS.

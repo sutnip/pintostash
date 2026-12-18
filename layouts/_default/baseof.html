@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.LanguageCode }}" data-theme="light" data-font="mono" data-width="narrow" data-panel="open">
+<html lang="{{ site.Language.LanguageCode }}" data-theme="light" data-text="standard" data-width="standard">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,30 +7,19 @@
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Params.summary }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
   <meta name="author" content="{{ site.Params.author }}">
 
-  {{- /* Anti-flash: applica le preferenze salvate prima del rendering CSS */ -}}
   <script>
     (function () {
       var root = document.documentElement;
       try {
-        var theme = localStorage.getItem("pintostash_theme") || "light";
-        var font = localStorage.getItem("pintostash_font") || "mono";
-        var width = localStorage.getItem("pintostash_width") || "narrow";
-        var panel = localStorage.getItem("pintostash_panel") || "open";
-        root.setAttribute("data-theme", theme);
-        root.setAttribute("data-font", font);
-        root.setAttribute("data-width", width);
-        root.setAttribute("data-panel", panel);
+        root.setAttribute("data-theme", localStorage.getItem("pintostash_theme") || "light");
+        root.setAttribute("data-text", localStorage.getItem("pintostash_text") || "standard");
+        root.setAttribute("data-width", localStorage.getItem("pintostash_width") || "standard");
       } catch (e) {}
     })();
   </script>
 
-  {{- /* Font Monospace ad alta leggibilita via Bunny Fonts (EU, zero tracking) */ -}}
-  <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
-  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=ibm-plex-mono:400,400i,600&display=swap">
-
   <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
 
-  {{- /* Autodiscovery RSS globale e di sezione/tag */ -}}
   {{- with site.Home.OutputFormats.Get "rss" }}
   <link rel="alternate" type="application/rss+xml" title="{{ site.Title }} ({{ site.Language.LanguageName }})" href="{{ .Permalink }}">
   {{- end }}
@@ -40,7 +29,6 @@
     {{- end }}
   {{- end }}
 
-  {{- /* Metadati SEO multilingua hreflang */ -}}
   {{- if .IsTranslated }}
     {{- range .AllTranslations }}
     <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
@@ -48,16 +36,49 @@
   {{- end }}
 </head>
 <body>
-  <div class="site-shell">
-    <div class="site-main-column">
-      {{ partial "header.html" . }}
-      <main id="content" class="content">
+  <header class="mobile-topbar">
+    <button type="button" class="icon-btn" id="mobile-left-toggle" aria-expanded="false" aria-controls="sidebar-left" title="{{ T "menu_open" }}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      <span class="sr-only">{{ T "menu_open" }}</span>
+    </button>
+
+    <a class="mobile-brand" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+
+    <div class="mobile-actions">
+      {{ partial "lang-switcher.html" . }}
+      {{ partial "copy-rss.html" (dict "context" . "compact" true) }}
+      <button type="button" class="icon-btn" id="mobile-right-toggle" aria-expanded="false" aria-controls="sidebar-right" title="{{ T "panel_open" }}">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.2.09.42.14.65.14H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span class="sr-only">{{ T "panel_open" }}</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="page-frame">
+    <div class="site-grid">
+      {{ partial "sidebar-left.html" . }}
+
+      <main id="content" class="main-column">
+        <div id="missing-lang-banner" class="missing-lang-banner" hidden role="status" aria-live="polite"></div>
         {{ block "main" . }}{{ end }}
       </main>
-      {{ partial "footer.html" . }}
+
+      {{ partial "sidebar-right.html" . }}
     </div>
-    {{ partial "appearance-panel.html" . }}
+
+    {{ partial "footer.html" . }}
   </div>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
   <script src="{{ "js/appearance.js" | relURL }}" defer></script>
+  <script src="{{ "js/search.js" | relURL }}" defer></script>
 </body>
 </html>

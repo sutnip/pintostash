@@ -2,4 +2,4 @@
 title: "Blog"
 ---
 
-Projects, personal systems, and open-ended notes in chronological order.
+Articles, project logs, and open notes in chronological order.

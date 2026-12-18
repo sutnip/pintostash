@@ -2,23 +2,15 @@
   <article class="article">
     <header class="page-header">
       <h1>{{ .Title }}</h1>
+
       {{- if not .Date.IsZero }}
-      <div class="article-meta">
+      <div class="article-meta mono-meta">
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
         {{- if and .Lastmod (ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02")) }}
         <span>&middot; {{ T "updated" }} {{ .Lastmod.Format "2006-01-02" }}</span>
         {{- end }}
         {{- if eq .Section "blog" }}
         <span>&middot; {{ T "reading_time" .ReadingTime }}</span>
-        {{- end }}
-      </div>
-      {{- end }}
-
-      {{- if .IsTranslated }}
-      <div class="translation-note">
-        {{ T "also_in" }}:
-        {{- range .Translations }}
-        <a href="{{ .RelPermalink }}" data-set-lang="{{ .Lang }}">{{ .Language.LanguageName }}</a>
         {{- end }}
       </div>
       {{- end }}
@@ -51,6 +43,30 @@
         {{- end }}
       </div>
     </nav>
+
+    <section class="comments-section" id="comments">
+      <h2>{{ T "comments_title" }}</h2>
+      <p class="comments-hint">{{ T "comments_hint" }}</p>
+      {{- if site.Params.cusdis.appId }}
+      <div
+        id="cusdis_thread"
+        data-host="{{ site.Params.cusdis.host | default "https://cusdis.com" }}"
+        data-app-id="{{ site.Params.cusdis.appId }}"
+        data-page-id="{{ .RelPermalink }}"
+        data-page-url="{{ .Permalink }}"
+        data-page-title="{{ .Title }}"
+        data-theme="auto">
+      </div>
+      {{- if eq .Lang "it" }}
+      <script async defer src="{{ site.Params.cusdis.host | default "https://cusdis.com" }}/js/widget/lang/it.js"></script>
+      {{- end }}
+      <script async defer src="{{ site.Params.cusdis.host | default "https://cusdis.com" }}/js/cusdis.es.js"></script>
+      {{- else }}
+      <div class="comments-placeholder">
+        {{ T "comments_setup" }}
+      </div>
+      {{- end }}
+    </section>
     {{- end }}
   </article>
 {{ end }}

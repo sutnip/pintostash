@@ -3,4 +3,4 @@ title: "Archive"
 layout: "archive"
 ---
 
-Complete index by topic and chronological order.
+Complete index by tag and chronological order.

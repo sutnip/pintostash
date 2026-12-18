@@ -4,16 +4,28 @@ defaultContentLanguage = 'it'
 defaultContentLanguageInSubdir = true
 enableRobotsTXT = true
 
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
 [params]
   author = 'Sutnip'
   github = 'https://github.com/sutnip'
+  email = '' # Opzionale: inserisci una email pubblica se desideri mostrarla in Contact me
+
+[params.cusdis]
+  appId = '' # Inserisci qui il data-app-id creato su cusdis.com per attivare i commenti reali
+  host = 'https://cusdis.com'
 
 [taxonomies]
   tag = 'tags'
 
 [markup]
   [markup.goldmark.renderer]
-    unsafe = false
+    unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
   [markup.highlight]
     noClasses = false
     tabWidth = 2
@@ -27,29 +39,25 @@ enableRobotsTXT = true
       tagline = 'Archivio intenzionale di software, sistemi e note.'
       description = 'PinToStash: blog personale e archivio local-first di Sutnip su software, sistemi organizzativi e note.'
     [[languages.it.menus.main]]
-      name = 'Home'
-      pageRef = '/'
-      weight = 10
-    [[languages.it.menus.main]]
       name = 'Progetti'
       pageRef = '/projects'
-      weight = 20
+      weight = 10
     [[languages.it.menus.main]]
       name = 'Blog'
       pageRef = '/blog'
-      weight = 30
+      weight = 20
     [[languages.it.menus.main]]
       name = 'Now'
       pageRef = '/now'
-      weight = 40
+      weight = 30
     [[languages.it.menus.main]]
       name = 'Archivio'
       pageRef = '/archive'
-      weight = 50
+      weight = 40
     [[languages.it.menus.main]]
       name = 'About'
       pageRef = '/about'
-      weight = 60
+      weight = 50
 
   [languages.en]
     languageCode = 'en-US'
@@ -59,26 +67,22 @@ enableRobotsTXT = true
       tagline = 'An intentional stash of software, systems, and notes.'
       description = 'PinToStash: Sutnip personal blog and local-first archive on software, organizational systems, and notes.'
     [[languages.en.menus.main]]
-      name = 'Home'
-      pageRef = '/'
-      weight = 10
-    [[languages.en.menus.main]]
       name = 'Projects'
       pageRef = '/projects'
-      weight = 20
+      weight = 10
     [[languages.en.menus.main]]
       name = 'Blog'
       pageRef = '/blog'
-      weight = 30
+      weight = 20
     [[languages.en.menus.main]]
       name = 'Now'
       pageRef = '/now'
-      weight = 40
+      weight = 30
     [[languages.en.menus.main]]
       name = 'Archive'
       pageRef = '/archive'
-      weight = 50
+      weight = 40
     [[languages.en.menus.main]]
       name = 'About'
       pageRef = '/about'
-      weight = 60
+      weight = 50

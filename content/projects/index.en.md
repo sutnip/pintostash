@@ -3,17 +3,17 @@ title: "Projects"
 layout: "projects"
 ---
 
-Collection of open-source software and personal systems built with a local-first approach.
+Open-source software utilities and personal systems built with a local-first mindset.
 
 ### wikistash
-Python CLI/TUI tool for creating offline backups of Wikipedia Reading Lists using OAuth 2.0 with PKCE.
+Python CLI/TUI tool to locally archive Wikipedia Reading Lists as clean standalone HTML files via OAuth 2.0 with PKCE.
 - **Repository:** [github.com/sutnip/wikistash](https://github.com/sutnip/wikistash)
-- **Status:** Active
+- **Status:** <span class="accent">Active</span>
 
 ### setlistash
-Python CLI utility to locally archive attended concert setlists from Setlist.fm into UTF-8 CSV indexes and timestamped Markdown files.
+Python CLI utility to archive attended concert setlists from Setlist.fm into UTF-8 CSV indices and dated Markdown files.
 - **Repository:** [github.com/sutnip/setlistash](https://github.com/sutnip/setlistash)
-- **Status:** Active
+- **Status:** <span class="accent">Active</span>
 
 ### Organizational Systems
-Paper habit-tracking templates with custom scoring rules, archival workflows, and media triage pipelines. Detailed guides are published under the `#systems` tag.
+Paper habit-tracking grids, media triage funnels, and archival conventions. Full guides live under the `#systems` tag.

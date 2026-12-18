@@ -1,0 +1,33 @@
+<aside id="sidebar-left" class="sidebar sidebar-left" aria-label="Navigation">
+  <div class="brand-box">
+    <a class="brand-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+    <p class="brand-tagline">{{ site.Params.tagline }}</p>
+  </div>
+
+  <nav class="main-nav" aria-label="Primary">
+    {{- $currentPage := . -}}
+    {{- range site.Menus.main }}
+      {{- $isActive := or ($currentPage.IsMenuCurrent "main" .) ($currentPage.HasMenuCurrent "main" .) -}}
+      <a href="{{ .URL }}" class="nav-item{{ if $isActive }} is-active{{ end }}"{{ if $isActive }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+  </nav>
+
+  <div class="sidebar-box search-box">
+    <label class="box-title" for="site-search-input">{{ T "search_label" }}</label>
+    <input
+      type="search"
+      id="site-search-input"
+      class="search-input"
+      placeholder="{{ T "search_placeholder" }}"
+      autocomplete="off"
+      data-search-url="{{ with site.Home.OutputFormats.Get "json" }}{{ .RelPermalink }}{{ end }}"
+      data-empty-text="{{ T "search_no_results" }}"
+    >
+    <ul id="site-search-results" class="search-results" hidden></ul>
+  </div>
+
+  {{- if not .IsHome }}
+    {{ partial "widget-post-list.html" (dict "context" . "mode" "pinned" "layout" "compact") }}
+    {{ partial "widget-post-list.html" (dict "context" . "mode" "recent" "layout" "compact") }}
+  {{- end }}
+</aside>

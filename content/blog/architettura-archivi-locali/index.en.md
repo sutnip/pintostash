@@ -1,9 +1,10 @@
 ---
-title: "Architecture of a low-inertia publishing system"
-date: 2026-12-13
-lastmod: 2026-12-14
+title: "Architecture of a portable web archive"
+date: 2026-12-16
+lastmod: 2026-12-18
 draft: false
-summary: "Demo article showcasing a local Page Bundle diagram, Markdown table, and syntax-highlighted code."
+pinned: true
+summary: "Separating plain CommonMark content, pure CSS, and static site generation for long-term durability."
 tags:
   - projects
   - systems
@@ -12,29 +13,26 @@ tags:
 project: "pintostash"
 ---
 
-This demo post tests local Page Bundle images, Markdown tables, syntax highlighting, and automatic linking to the `Projects` page.
+This post validates local Page Bundle images, Markdown tables, code blocks, and automatic linking on the **Projects** page.
 
-![Workflow diagram from Obsidian to Hugo static site](schema-flusso.svg)
+![Local workflow diagram from Obsidian to static HTML](schema-flusso.svg)
 
-### Component breakdown
+## Layer separation
 
-| Layer | Tool | Long-term portability |
+| Layer | Format | Future portability |
 | :--- | :--- | :--- |
-| Source files | Plain Markdown + YAML | Maximum (plain text) |
-| Generator | Hugo (pinned binary) | Swappable without migrating posts |
-| Hosting | GitHub Pages / static HTML | Movable to any static host |
+| Content | Plain Markdown + YAML | Complete (engine-agnostic) |
+| Styling | Vanilla CSS variables | Complete (zero frameworks) |
+| Build | Hugo (pinned binary) | Swappable in a few hours |
 
-### Minimal frontmatter example
+## Standard frontmatter
 
 ```yaml
 ---
-title: "Post title"
-date: 2026-12-14
+title: "New system"
+date: 2026-12-18
 draft: false
+pinned: false
 tags:
   - systems
   - guides
----
-```
-
-Unchecking draft inside Obsidian Properties and syncing via Git triggers the pipeline, compiling static HTML and updating both RSS feeds automatically.

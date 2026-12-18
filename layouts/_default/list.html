@@ -3,24 +3,25 @@
     <h1>{{ .Title }}</h1>
     {{- if eq .Kind "term" }}
       {{- with .OutputFormats.Get "rss" }}
-      <a class="tag-rss-link" href="{{ .RelPermalink }}">{{ T "rss_tag_feed" }}</a>
+      <a class="mono-link" href="{{ .RelPermalink }}">{{ T "rss_tag_feed" }}</a>
       {{- end }}
     {{- end }}
     {{- with .Content }}
-    <div class="page-intro">{{ . }}</div>
+    <div class="page-intro prose">{{ . }}</div>
     {{- end }}
   </header>
 
   {{- if .Pages }}
   <ul class="post-list">
     {{- range .Pages }}
-    <li class="post-item">
-      <div class="post-item-row">
-        <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-        <a class="post-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <li class="post-card">
+      <div class="post-card-meta">
+        <time class="mono-meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        <span class="mono-meta">&middot; {{ T "reading_time" .ReadingTime }}</span>
       </div>
+      <a class="post-card-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
       {{- with .Params.summary }}
-      <p class="post-summary">{{ . }}</p>
+      <p class="post-card-summary">{{ . }}</p>
       {{- end }}
       {{- with .Params.tags }}
       <div class="tag-row">

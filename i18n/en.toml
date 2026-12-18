@@ -1,5 +1,8 @@
+[most_important]
+other = "Most important"
+
 [recent_posts]
-other = "Latest posts"
+other = "Recent posts"
 
 [all_posts]
 other = "All posts"
@@ -7,15 +10,21 @@ other = "All posts"
 [no_posts]
 other = "No posts published yet."
 
+[search_label]
+other = "Search"
+
+[search_placeholder]
+other = "Search posts or tags..."
+
+[search_no_results]
+other = "No matching posts found."
+
 [reading_time]
 one = "1 min read"
 other = "{{ .Count }} min read"
 
 [updated]
 other = "Updated"
-
-[also_in]
-other = "Also available in"
 
 [prev_post]
 other = "Previous"
@@ -38,44 +47,68 @@ other = "RSS Feed"
 [rss_tag_feed]
 other = "RSS for this tag"
 
+[copy_rss]
+other = "Copy RSS"
+
+[rss_copied]
+other = "RSS copied"
+
 [appearance_title]
 other = "Appearance"
 
-[appearance_toggle]
-other = "Toggle appearance panel"
+[text_label]
+other = "Text"
 
-[theme_label]
-other = "Theme"
+[text_small]
+other = "Small"
 
-[theme_light]
-other = "Light"
+[text_standard]
+other = "Standard"
 
-[theme_dark]
-other = "Dark"
-
-[theme_system]
-other = "System"
-
-[font_label]
-other = "Font"
-
-[font_mono]
-other = "Monospace"
-
-[font_sans]
-other = "Sans-serif"
-
-[font_serif]
-other = "Serif"
+[text_large]
+other = "Large"
 
 [width_label]
 other = "Width"
 
-[width_narrow]
+[width_standard]
 other = "Standard"
 
 [width_wide]
 other = "Wide"
 
+[color_label]
+other = "Color"
+
+[color_auto]
+other = "Automatic"
+
+[color_light]
+other = "Light"
+
+[color_dark]
+other = "Dark"
+
+[toc_title]
+other = "Contents"
+
+[contact_title]
+other = "Contact me"
+
+[comments_title]
+other = "Comments"
+
+[comments_hint]
+other = "Moderated via Cusdis. No account required, just enter a nickname."
+
+[comments_setup]
+other = "Cusdis widget ready: add your appId under [params.cusdis] in hugo.toml to enable live comments."
+
 [footer_note]
-other = "Plain Markdown content. Zero tracking cookies."
+other = "Plain Markdown, zero tracking cookies, zero external CDNs."
+
+[menu_open]
+other = "Open menu"
+
+[panel_open]
+other = "Open appearance panel"

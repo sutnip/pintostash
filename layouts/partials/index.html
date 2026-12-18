@@ -1,0 +1,10 @@
+{{ define "main" }}
+  {{- with .Content }}
+  <section class="home-intro prose">
+    {{ . }}
+  </section>
+  {{- end }}
+
+  {{ partial "widget-post-list.html" (dict "context" . "mode" "pinned" "layout" "full") }}
+  {{ partial "widget-post-list.html" (dict "context" . "mode" "recent" "layout" "full") }}
+{{ end }}
