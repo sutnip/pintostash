@@ -14,6 +14,7 @@
         root.setAttribute("data-theme", localStorage.getItem("pintostash_theme") || "light");
         root.setAttribute("data-text", localStorage.getItem("pintostash_text") || "standard");
         root.setAttribute("data-width", localStorage.getItem("pintostash_width") || "standard");
+        localStorage.setItem("pintostash_lang", "{{ .Lang }}");
       } catch (e) {}
     })();
   </script>

@@ -21,18 +21,6 @@
           target = routes[saved];
         }
       } catch (e) {}
-      if (!target) {
-        var langs = (navigator.languages && navigator.languages.length)
-          ? navigator.languages
-          : [navigator.language || ""];
-        for (var i = 0; i < langs.length; i++) {
-          var code = String(langs[i]).toLowerCase().slice(0, 2);
-          if (routes[code]) {
-            target = routes[code];
-            break;
-          }
-        }
-      }
       window.location.replace(target || routes[fallback] || "{{ .RelPermalink }}");
     })();
   </script>
