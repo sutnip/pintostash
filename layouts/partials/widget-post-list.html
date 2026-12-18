@@ -1,15 +1,16 @@
 {{- $ctx := .context -}}
 {{- $mode := .mode -}}
 {{- $layout := .layout -}}
+{{- $limit := cond (eq $layout "full") 10 3 -}}
 {{- $allBlog := where site.RegularPages "Section" "blog" -}}
 {{- $pages := slice -}}
 {{- $heading := "" -}}
 
 {{- if eq $mode "pinned" -}}
-  {{- $pages = where $allBlog "Params.pinned" true -}}
+  {{- $pages = first $limit (where $allBlog "Params.pinned" true) -}}
   {{- $heading = T "most_important" -}}
 {{- else -}}
-  {{- $pages = first 5 $allBlog -}}
+  {{- $pages = first $limit $allBlog -}}
   {{- $heading = T "recent_posts" -}}
 {{- end -}}
 
